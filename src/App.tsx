@@ -14,6 +14,7 @@ import { OnboardingScreen } from './components/OnboardingScreen';
 import { ConnectingScreen } from './components/ConnectingScreen';
 import { ProfileSettingsModal } from './components/ProfileSettingsModal';
 import { useWebRTC } from './hooks/useWebRTC';
+import { useNativeAdMobBanner } from './hooks/useNativeAdMobBanner';
 import { getBackendUrl } from './utils/backend';
 import { sounds } from './utils/soundEffects';
 import { createSimulatedVideoStream } from './utils/videoCanvas';
@@ -28,6 +29,8 @@ import {
 } from './types';
 
 export default function App() {
+  useNativeAdMobBanner();
+
   const [connectionState, setConnectionState] = useState<ConnectionState>('idle');
   const [partnerInfo, setPartnerInfo] = useState<PartnerInfo | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);

@@ -9,7 +9,7 @@ This project is fully configured with **Capacitor** to package the Mochii video 
 **In this online web container:** No, because compiling native Android binaries (`.apk` / `.aab`) requires the **Android SDK (~12GB+)**, Android build tools, and **Java JDK 17**, which are not present in this lightweight Node.js web development environment (`java: not found`).
 
 **However, the entire Capacitor Android setup is already 100% prepared and ready to build:**
-1. ✅ **Capacitor Core & Android runtime installed**: `@capacitor/core`, `@capacitor/cli`, `@capacitor/android`, `@capacitor/haptics`.
+1. ✅ **Capacitor Core & Android runtime installed**: `@capacitor/core`, `@capacitor/cli`, `@capacitor/android`, `@capacitor/haptics`, and `@capacitor-community/admob`.
 2. ✅ **Complete native Android directory (`/android`)** generated with native gradle wrapper and native bridge.
 3. ✅ **Permissions configured** in `android/app/src/main/AndroidManifest.xml` (Camera, Microphone, Audio Settings, Haptics, Network State).
 4. ✅ **Web assets bundled and synced** directly into `android/app/src/main/assets/public`.
@@ -77,3 +77,5 @@ If you have a computer with Android Studio installed:
 - **App Name**: `mochii`
 - **Native WebRTC Routing**: The Capacitor app loads the live website from `https://app-chat-video.onrender.com`, so its interface stays in sync with Render and requires an internet connection.
 - **Android updates**: Native builds disable PWA service-worker caching and allow navigation only to the Render app host.
+- **AdMob test banner**: The Android app shows Google's official adaptive banner test unit (`ca-app-pub-3940256099942544/6300978111`) using the native Capacitor AdMob plugin. This is a test ad only, not a production ad unit.
+- **Launcher icon**: A Mochii chat-bubble icon is used for adaptive and legacy Android launchers.

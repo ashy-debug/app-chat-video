@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import {Capacitor} from '@capacitor/core';
 import { X, ExternalLink, Sparkles, AlertCircle } from 'lucide-react';
 
 interface AdMobBannerProps {
@@ -22,7 +23,7 @@ export const AdMobBanner: React.FC<AdMobBannerProps> = ({
 }) => {
   const [isDismissed, setIsDismissed] = useState(false);
 
-  if (isDismissed) return null;
+  if (isDismissed || Capacitor.isNativePlatform()) return null;
 
   return (
     <div

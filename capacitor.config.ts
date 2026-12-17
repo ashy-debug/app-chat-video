@@ -8,8 +8,9 @@ const config: CapacitorConfig = {
     allowMixedContent: true,
   },
   server: {
+    url: 'https://app-chat-video.onrender.com',
+    allowNavigation: ['app-chat-video.onrender.com'],
     androidScheme: 'https',
-    hostname: 'mochii.localhost',
     cleartext: true,
   },
 };

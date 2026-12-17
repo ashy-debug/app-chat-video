@@ -75,5 +75,5 @@ If you have a computer with Android Studio installed:
 
 - **App ID**: `com.mochii.videochat`
 - **App Name**: `mochii`
-- **Native WebRTC Routing**: The app bundles the web UI locally and connects API and WebSocket traffic to the Render service at `https://app-chat-video.onrender.com`.
-- **Android updates**: Native builds use a dedicated `mochii.localhost` origin, disable PWA service-worker caching, and use stable asset paths so older website caches cannot serve stale pages.
+- **Native WebRTC Routing**: The Capacitor app loads the live website from `https://app-chat-video.onrender.com`, so its interface stays in sync with Render and requires an internet connection.
+- **Android updates**: Native builds disable PWA service-worker caching and allow navigation only to the Render app host.

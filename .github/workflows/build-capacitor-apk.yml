@@ -50,7 +50,7 @@ jobs:
 
       - name: 📦 Install Project Dependencies
         run: |
-          npm install
+          npm ci --legacy-peer-deps
 
       - name: 🏗️ Build Web Distribution
         run: |

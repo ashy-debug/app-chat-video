@@ -76,3 +76,4 @@ If you have a computer with Android Studio installed:
 - **App ID**: `com.mochii.videochat`
 - **App Name**: `mochii`
 - **Native WebRTC Routing**: The app bundles the web UI locally and connects API and WebSocket traffic to the Render service at `https://app-chat-video.onrender.com`.
+- **Android updates**: Native builds disable PWA service-worker caching and use stable asset paths. Uninstall older blank builds before installing this update to clear their cached web files.

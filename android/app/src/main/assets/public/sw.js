@@ -1,5 +1,5 @@
 // Service Worker for ChatPulse PWA
-const CACHE_NAME = 'chatpulse-v1';
+const CACHE_NAME = 'mochii-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

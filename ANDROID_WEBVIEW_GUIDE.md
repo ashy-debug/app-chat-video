@@ -134,7 +134,7 @@ class MainActivity : AppCompatActivity() {
     private val PERMISSION_REQUEST_CODE = 1001
 
     // Replace with your hosted URL (Render, Cloud Run, or custom domain)
-    private val APP_URL = "https://mochii-video-chat.onrender.com"
+    private val APP_URL = "https://app-chat-video.onrender.com"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

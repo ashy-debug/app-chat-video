@@ -14,6 +14,7 @@ import { OnboardingScreen } from './components/OnboardingScreen';
 import { ConnectingScreen } from './components/ConnectingScreen';
 import { ProfileSettingsModal } from './components/ProfileSettingsModal';
 import { useWebRTC } from './hooks/useWebRTC';
+import { getBackendUrl } from './utils/backend';
 import { sounds } from './utils/soundEffects';
 import { createSimulatedVideoStream } from './utils/videoCanvas';
 import {
@@ -121,18 +122,13 @@ export default function App() {
 
   // Connect WebSocket & signaling backend
   useEffect(() => {
-    const isLocalDev = window.location.hostname === 'localhost' && window.location.port === '3000';
-    const backendHost = isLocalDev 
-      ? window.location.host 
-      : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-      ? 'ais-pre-ollmggw5fqklgkr5otu3h2-808300536981.europe-west2.run.app'
-      : window.location.host;
-
-    const protocol = isLocalDev ? 'ws:' : 'wss:';
-    const httpProtocol = isLocalDev ? 'http:' : 'https:';
+    const backendUrl = new URL(getBackendUrl());
+    const statsUrl = new URL('/api/stats', backendUrl);
+    const wsUrl = new URL('/ws', backendUrl);
+    wsUrl.protocol = backendUrl.protocol === 'https:' ? 'wss:' : 'ws:';
 
     // Fetch live real server stats immediately
-    fetch(`${httpProtocol}//${backendHost}/api/stats`)
+    fetch(statsUrl)
       .then(res => res.json())
       .then(data => {
         if (typeof data.onlineUsers === 'number') {
@@ -141,8 +137,7 @@ export default function App() {
       })
       .catch(() => {});
 
-    const wsUrl = `${protocol}//${backendHost}/ws`;
-    const ws = new WebSocket(wsUrl);
+    const ws = new WebSocket(wsUrl.toString());
     wsRef.current = ws;
 
     ws.onopen = () => {

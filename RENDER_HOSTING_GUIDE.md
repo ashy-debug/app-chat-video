@@ -53,7 +53,7 @@ Render will:
 1. Clone your repo.
 2. Run `npm install` and compile the React bundle into `/dist`.
 3. Launch `server.ts` to host your site and WebSocket signaling.
-4. Give you a live URL like: `https://mochii-video-chat.onrender.com`.
+4. The deployed site is available at: `https://app-chat-video.onrender.com`.
 
 ---
 

@@ -75,4 +75,4 @@ If you have a computer with Android Studio installed:
 
 - **App ID**: `com.mochii.videochat`
 - **App Name**: `mochii`
-- **Native WebRTC Routing**: Inside the native Capacitor Android app, WebRTC and WebSocket calls dynamically connect to your hosted Cloud Run production signaling server (`ais-pre-ollmggw5fqklgkr5otu3h2-808300536981.europe-west2.run.app`), ensuring seamless real-time video chat and pairing.
+- **Native WebRTC Routing**: The app bundles the web UI locally and connects API and WebSocket traffic to the Render service at `https://app-chat-video.onrender.com`.

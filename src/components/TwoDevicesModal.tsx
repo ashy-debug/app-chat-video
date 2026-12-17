@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Smartphone, QrCode, Copy, Check, X, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Smartphone, QrCode, Copy, Check, X, ShieldCheck } from 'lucide-react';
 import QRCode from 'qrcode';
+import { RENDER_APP_URL } from '../utils/backend';
 
 interface TwoDevicesModalProps {
   isOpen: boolean;
@@ -9,23 +10,17 @@ interface TwoDevicesModalProps {
   waitingCount: number;
 }
 
-const SHARED_URL = 'https://ais-pre-ollmggw5fqklgkr5otu3h2-808300536981.europe-west2.run.app';
-const DEV_URL = 'https://ais-dev-ollmggw5fqklgkr5otu3h2-808300536981.europe-west2.run.app';
-
 export const TwoDevicesModal: React.FC<TwoDevicesModalProps> = ({
   isOpen,
   onClose,
   onlineCount,
 }) => {
-  const [selectedUrlType, setSelectedUrlType] = useState<'shared' | 'dev'>('shared');
   const [copied, setCopied] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
-  const activeUrl = selectedUrlType === 'shared' ? SHARED_URL : DEV_URL;
-
   useEffect(() => {
     if (isOpen) {
-      QRCode.toDataURL(activeUrl, {
+      QRCode.toDataURL(RENDER_APP_URL, {
         width: 240,
         margin: 2,
         color: {
@@ -36,12 +31,12 @@ export const TwoDevicesModal: React.FC<TwoDevicesModalProps> = ({
         .then((url) => setQrDataUrl(url))
         .catch((err) => console.error('QR code generation error:', err));
     }
-  }, [isOpen, activeUrl]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(activeUrl);
+    navigator.clipboard.writeText(RENDER_APP_URL);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -69,30 +64,6 @@ export const TwoDevicesModal: React.FC<TwoDevicesModalProps> = ({
           </button>
         </div>
 
-        {/* URL Mode Switcher */}
-        <div className="flex bg-[#1B153D] p-1 rounded-2xl my-3 text-xs">
-          <button
-            onClick={() => setSelectedUrlType('shared')}
-            className={`flex-1 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-              selectedUrlType === 'shared'
-                ? 'bg-[#6538F6] text-white shadow-xs'
-                : 'text-white/60 hover:text-white'
-            }`}
-          >
-            Shared Link
-          </button>
-          <button
-            onClick={() => setSelectedUrlType('dev')}
-            className={`flex-1 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-              selectedUrlType === 'dev'
-                ? 'bg-[#6538F6] text-white shadow-xs'
-                : 'text-white/60 hover:text-white'
-            }`}
-          >
-            Direct Dev Link
-          </button>
-        </div>
-
         {/* QR Code and Quick Scan */}
         <div className="space-y-3">
           <div className="flex flex-col items-center p-4 rounded-2xl bg-[#1B153D] border border-white/10">
@@ -115,7 +86,7 @@ export const TwoDevicesModal: React.FC<TwoDevicesModalProps> = ({
             <input
               type="text"
               readOnly
-              value={activeUrl}
+              value={RENDER_APP_URL}
               className="flex-1 bg-[#1B153D] border border-white/15 rounded-xl px-3 py-2 text-[11px] text-[#CBBEE8] font-mono select-all focus:outline-none"
             />
             <button
@@ -127,22 +98,15 @@ export const TwoDevicesModal: React.FC<TwoDevicesModalProps> = ({
             </button>
           </div>
 
-          {/* Troubleshooting Notice for "Not opening on other side" */}
+          {/* Troubleshooting notice */}
           <div className="p-3 rounded-2xl bg-[#1B153D]/80 border border-amber-500/30 text-[11px] space-y-1.5 text-amber-200">
             <div className="flex items-center gap-1.5 font-bold text-amber-300">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>If the link shows an error or sign-in:</span>
+              <span>If the link does not load:</span>
             </div>
             <ul className="list-disc pl-4 space-y-1 text-white/80">
-              <li>
-                <strong>Google Account Sign-In</strong>: Ensure the other device is logged in with your account (<strong>ashelchibvaz@gmail.com</strong>), as AI Studio projects require access authorization.
-              </li>
-              <li>
-                <strong>Try the Direct Dev Link</strong>: Switch to the &quot;Direct Dev Link&quot; tab above if the shared link doesn&apos;t load.
-              </li>
-              <li>
-                <strong>Or test in a 2nd Browser Tab / Incognito</strong>: You can test right on your computer in another tab or window!
-              </li>
+              <li>Wait briefly for the Render service to wake up, then retry.</li>
+              <li>Allow camera and microphone access when prompted.</li>
             </ul>
           </div>
         </div>
